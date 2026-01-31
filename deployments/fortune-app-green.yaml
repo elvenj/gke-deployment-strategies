@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fortune-app-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fortune-app
+      version: "2.0.0"
+  template:
+    metadata:
+      labels:
+        app: fortune-app
+        version: "2.0.0"
+    spec:
+      containers:
+      - name: fortune-app
+        image: "us-central1-docker.pkg.dev/qwiklabs-resources/spl-lab-apps/fortune-service:2.0.0"
+        env:
+        - name: APP_VERSION
+          value: "2.0.0"
+        ports:
+        - containerPort: 8080
